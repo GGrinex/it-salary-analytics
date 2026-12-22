@@ -1,0 +1,17 @@
+.header__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+@media (min-width: 1280px) {
+  .header__toggle {
+    display: none;
+  }
+}

@@ -1,0 +1,11 @@
+.footer {
+  margin-top: var(--space-xl);
+  padding-block: var(--space-l);
+  background: var(--color-primary-dark);
+  color: var(--color-on-dark-muted);
+  font-size: 0.9375rem;
+}
+
+.footer :focus-visible {
+  outline-color: var(--color-accent);
+}
