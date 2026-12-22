@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# исходный набор Kaggle не хранится в репозитории
+*.csv
+*.zip
+
+__pycache__/
+.ipynb_checkpoints/
+node_modules/
