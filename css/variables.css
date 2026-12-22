@@ -1,0 +1,39 @@
+/* Палитра, шрифты, отступы. HEX-коды записаны только в этом файле. */
+:root {
+  --color-primary: #1f4e79;
+  --color-primary-dark: #163a5b;
+  --color-secondary: #5b8db8;
+  --color-accent: #f39c12;
+  --color-bg: #f4f7fa;
+  --color-surface: #ffffff;
+  --color-text: #162333;
+  --color-muted: #46586b;
+  --color-tint: #e3ecf5;
+  --color-line: #c9d6e3;
+  --color-border: #6e8196;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #d6e4f0;
+  --color-warning-bg: #fef3df;
+  --color-error: #a3261c;
+  --color-error-bg: #fcebe9;
+  --color-backdrop: #162333b3;
+
+  --font-heading: "Montserrat", Arial, sans-serif;
+  --font-body: "Open Sans", Arial, sans-serif;
+
+  --fs-h1: 1.75rem;
+  --fs-h2: 1.375rem;
+  --fs-h3: 1.0625rem;
+  --fs-big: 2.5rem;
+  --fs-small: 0.875rem;
+
+  --space-xs: 8px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 48px;
+  --space-xl: 56px;
+
+  --gutter: 24px;
+  --radius: 8px;
+  --touch: 44px;
+}
