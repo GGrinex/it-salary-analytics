@@ -1,0 +1,7 @@
+.kpi__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-m);
+  background: var(--color-surface);
+}

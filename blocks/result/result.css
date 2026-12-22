@@ -1,0 +1,9 @@
+.result {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}

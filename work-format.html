@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Годы, удалённая работа и размер компании | IT-зарплаты</title>
+    <meta name="description" content="Как менялись медиана и число записей с 2020 по 2024 год, сколько платят на удалёнке и в компаниях разного размера.">
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./style.css">
+    <script defer src="./js/vendor/chart.umd.min.js"></script>
+    <script type="module" src="./js/layout.js"></script>
+    <script type="module" src="./js/pages/work-format.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="header__logo" href="./index.html">
+          <img class="header__mark" src="./images/favicon.svg" width="32" height="32" alt="">
+          IT-зарплаты
+        </a>
+        <button class="header__favorites" id="favorites-open" type="button" data-modal-open="modal-favorites" aria-haspopup="dialog">
+          <span class="header__favorites-text">Избранное</span>
+          <svg class="header__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>
+          <span id="favorites-count">0</span>
+        </button>
+        <button class="header__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+          <span class="header__bars"></span>
+        </button>
+        <nav class="header__nav" id="menu" aria-label="Основная навигация">
+          <ul class="header__list">
+            <li><a class="header__link" href="./index.html">Главная</a></li>
+            <li><a class="header__link" href="./roles.html">Должности</a></li>
+            <li><a class="header__link" href="./countries.html">Страны</a></li>
+            <li><a class="header__link header__link--active" href="./work-format.html" aria-current="page">Годы и формат</a></li>
+            <li><a class="header__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="header__link" href="./about.html">О данных</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__inner">
+          <div class="hero__body">
+            <h1>Годы, удалёнка и размер компании</h1>
+            <p class="hero__lead">В 2022 году больше половины записей набора относились к полностью удалённой работе. К 2024 году их осталось 17,6 %. Офис вернулся: на него приходится 82,3 % записей последнего года, а гибридный формат почти исчез.</p>
+            <p>За это же время медиана выросла с 79 833 до 152 375 $. Выглядит как резкий рост зарплат, но одновременно изменился сам набор. В 2020 году на компании США приходилось 44 % записей, в 2024 году уже 92,3 %. Ниже три графика, которые помогают отделить одно от другого, и под каждым пояснение, чему в нём можно верить.</p>
+          </div>
+          <figure class="hero__figure">
+            <img
+              src="./images/remote-by-year-800.webp"
+              srcset="./images/remote-by-year-480.webp 480w, ./images/remote-by-year-800.webp 800w, ./images/remote-by-year-1280.webp 1280w"
+              sizes="(min-width: 1280px) 460px, (min-width: 768px) 40vw, calc(100vw - 48px)"
+              width="800"
+              height="600"
+              alt="Доля полностью удалённых записей по годам: 48, 53, 54, 31 и 18 процентов с 2020 по 2024 год"
+              fetchpriority="high"
+            >
+          </figure>
+        </div>
+      </section>
+      <div class="container">
+        <p class="status status--loading" id="status" role="status">Загружаем данные…</p>
+      </div>
+      <section class="section" aria-labelledby="years-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="years-title">Медиана и число записей по годам</h2>
+          </div>
+          <div class="section__stack section__stack--wide">
+          <div class="chart-box">
+            <h3 class="chart-box__title">Медианная зарплата, доллары США</h3>
+            <div class="chart-box__canvas">
+              <canvas id="years-chart" role="img" aria-label="Линия медианной зарплаты с 2020 по 2024 год, значения приведены в таблице"></canvas>
+            </div>
+            <p class="chart-box__caption" id="years-caption"></p>
+          </div>
+          <div class="chart-box">
+            <h3 class="chart-box__title">Число записей</h3>
+            <div class="chart-box__canvas chart-box__canvas--short">
+              <canvas id="years-count-chart" role="img" aria-label="Столбцы числа записей с 2020 по 2024 год, значения приведены в таблице"></canvas>
+            </div>
+            <details class="chart-box__table">
+              <summary class="chart-box__summary">Показать таблицей</summary>
+              <div id="years-table"></div>
+            </details>
+          </div>
+          </div>
+          <p class="section__text section__text--after">Рост медианы по годам не доказывает, что зарплаты на рынке выросли: меняется состав выборки. В 2020 и 2021 годах набралось всего 75 и 218 записей, поэтому эти точки ненадёжны. Если оставить только США, медиана идёт от 141 525 $ в 2022 году к 158 165 $ в 2024-м. Это плюс 11,8 % за два года, а по всему набору за тот же срок выходит 15,9 %.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="remote-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="remote-title">Зарплата и доля удалённой работы</h2>
+          </div>
+          <div class="chart-box">
+            <h3 class="chart-box__title">Зарплата в год, доллары США</h3>
+            <p class="chart-box__legend">
+              <span class="chart-box__key">от Q1 до Q3</span>
+              <span class="chart-box__key chart-box__key--median">медиана</span>
+            </p>
+            <div class="chart-box__canvas">
+              <canvas id="remote-chart" role="img" aria-label="Вилка и медиана для офиса, гибрида и удалённой работы, значения приведены в таблице"></canvas>
+            </div>
+            <p class="chart-box__caption" id="remote-caption"></p>
+            <details class="chart-box__table">
+              <summary class="chart-box__summary">Показать таблицей</summary>
+              <div id="remote-table"></div>
+            </details>
+          </div>
+          <p class="section__text section__text--after">Удалённая работа оплачивается чуть ниже офисной: 145 000 против 151 800 $. Внутри США разница похожая, 150 000 и 158 000 $, так что дело не только в странах. Гибрид выглядит провалом: 66 107 $. Но это лишь 260 записей, и 209 из них сделаны вне США, где платят меньше. По американским данным у гибрида 115 000 $, однако там всего 51 запись. Уверенного вывода о гибриде набор не даёт.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="size-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="size-title">Зарплата и размер компании</h2>
+            <p>Малая компания: до 50 сотрудников, средняя: от 50 до 250, крупная: больше 250.</p>
+          </div>
+          <div class="chart-box">
+            <h3 class="chart-box__title">Зарплата в год, доллары США</h3>
+            <p class="chart-box__legend">
+              <span class="chart-box__key">от Q1 до Q3</span>
+              <span class="chart-box__key chart-box__key--median">медиана</span>
+            </p>
+            <div class="chart-box__canvas">
+              <canvas id="size-chart" role="img" aria-label="Вилка и медиана для малых, средних и крупных компаний, значения приведены в таблице"></canvas>
+            </div>
+            <p class="chart-box__caption" id="size-caption"></p>
+            <details class="chart-box__table">
+              <summary class="chart-box__summary">Показать таблицей</summary>
+              <div id="size-table"></div>
+            </details>
+          </div>
+          <p class="section__text section__text--after">Выше всего медиана в средних компаниях: 150 000 $. В крупных 136 000 $, в малых 75 324 $. Сравнение неровное: 95,7 % записей дали средние компании, а малых всего 200, и только 36,5 % из них находятся в США. По одним США малые компании отстают слабее: 110 000 против 155 000 $. У крупных самая широкая вилка, от 98 200 до 205 600 $.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="beginner-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="beginner-title">Что это значит для начинающего</h2>
+          </div>
+          <div class="section__grid">
+            <article class="info-card">
+              <h3>Смотрите на свой уровень</h3>
+              <p>Медиана набора описывает в основном старших специалистов: их 60,1 %. На начальном уровне медиана другая, 95 200 $.</p>
+            </article>
+            <article class="info-card">
+              <h3>Проверяйте страну</h3>
+              <p>Девять записей из десяти относятся к США. Для другой страны общая медиана не подходит, нужен отдельный срез.</p>
+            </article>
+            <article class="info-card">
+              <h3>Не ждите старых долей удалёнки</h3>
+              <p>Цифры 2021–2022 годов устарели. В записях 2024 года полностью удалённой была примерно каждая шестая работа.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="cta">
+            <div class="cta__body">
+              <h2 id="cta-title">Соберите свой срез</h2>
+              <p>Укажите должность, опыт и страну, чтобы увидеть вилку и число записей.</p>
+            </div>
+            <a class="button button--accent" href="./estimator.html">Оценить вилку</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <p class="footer__title">Источник данных</p>
+          <p>
+            Набор <a class="footer__link" href="https://www.kaggle.com/datasets/msjahid/global-ai-ml-and-data-science-salaries">Global AI, ML, and Data Science Salaries</a>
+            (Kaggle, автор msjahid), первоисточник ai-jobs.net. Условия использования: общественное достояние,
+            <a class="footer__link" href="https://creativecommons.org/publicdomain/zero/1.0/deed.ru">лицензия CC0</a>.
+          </p>
+        </div>
+        <div>
+          <p class="footer__title">Назначение</p>
+          <p>Сайт описывает зарплаты в сфере данных и ИИ за 2020–2024 годы. Он носит справочный характер и не даёт советов о выборе работы.</p>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <ul class="footer__list">
+            <li><a class="footer__link" href="./index.html">Главная</a></li>
+            <li><a class="footer__link" href="./roles.html">Должности</a></li>
+            <li><a class="footer__link" href="./countries.html">Страны</a></li>
+            <li><a class="footer__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="footer__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="footer__link" href="./about.html">О данных</a></li>
+            <li><a class="footer__link" href="https://github.com/GGrinex/it-salary-analytics">Код на GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="modal-favorites" role="dialog" aria-modal="true" aria-labelledby="modal-favorites-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-favorites-title">Избранные должности</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p id="favorites-message" role="status"></p>
+          <div id="favorites-content"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

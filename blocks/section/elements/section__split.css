@@ -1,0 +1,12 @@
+.section__split {
+  display: grid;
+  gap: var(--space-m);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .section__split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+}

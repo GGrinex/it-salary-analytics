@@ -1,0 +1,27 @@
+.header__bars,
+.header__bars::before,
+.header__bars::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--color-text);
+}
+
+.header__bars {
+  position: relative;
+}
+
+.header__bars::before,
+.header__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.header__bars::before {
+  top: -6px;
+}
+
+.header__bars::after {
+  top: 6px;
+}

@@ -1,0 +1,22 @@
+.cta {
+  display: grid;
+  gap: var(--space-s);
+  justify-items: start;
+  padding: var(--space-m);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-on-dark);
+}
+
+.cta :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-l);
+    padding: var(--space-l);
+  }
+}

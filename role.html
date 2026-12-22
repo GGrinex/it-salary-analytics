@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Карточка должности | IT-зарплаты</title>
+    <meta name="description" content="Зарплатная вилка по уровням опыта, страны с самой высокой медианой и похожие должности.">
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./style.css">
+    <script defer src="./js/vendor/chart.umd.min.js"></script>
+    <script type="module" src="./js/layout.js"></script>
+    <script type="module" src="./js/pages/role.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="header__logo" href="./index.html">
+          <img class="header__mark" src="./images/favicon.svg" width="32" height="32" alt="">
+          IT-зарплаты
+        </a>
+        <button class="header__favorites" id="favorites-open" type="button" data-modal-open="modal-favorites" aria-haspopup="dialog">
+          <span class="header__favorites-text">Избранное</span>
+          <svg class="header__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>
+          <span id="favorites-count">0</span>
+        </button>
+        <button class="header__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+          <span class="header__bars"></span>
+        </button>
+        <nav class="header__nav" id="menu" aria-label="Основная навигация">
+          <ul class="header__list">
+            <li><a class="header__link" href="./index.html">Главная</a></li>
+            <li><a class="header__link header__link--active" href="./roles.html">Должности</a></li>
+            <li><a class="header__link" href="./countries.html">Страны</a></li>
+            <li><a class="header__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="header__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="header__link" href="./about.html">О данных</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <nav class="container breadcrumbs" aria-label="Вы здесь">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a href="./index.html">Главная</a></li>
+          <li class="breadcrumbs__item"><a href="./roles.html">Должности</a></li>
+          <li class="breadcrumbs__item" id="breadcrumb-role" aria-current="page">Карточка</li>
+        </ol>
+      </nav>
+      <section class="hero">
+        <div class="container hero__inner">
+          <div class="hero__body">
+            <h1 id="role-title">Карточка должности</h1>
+            <p class="hero__subtitle" id="role-subtitle"></p>
+            <p>
+              <span class="hero__value" id="role-median"></span>
+              <span class="hero__caption" id="role-caption"></span>
+            </p>
+            <div class="hero__actions" id="role-actions"></div>
+          </div>
+          <figure class="hero__figure">
+            <img
+              src="./images/sample-size-800.webp"
+              srcset="./images/sample-size-480.webp 480w, ./images/sample-size-800.webp 800w, ./images/sample-size-1280.webp 1280w"
+              sizes="(min-width: 1280px) 460px, (min-width: 768px) 40vw, calc(100vw - 48px)"
+              width="800"
+              height="600"
+              alt="Три случая: меньше 10 записей вилка не показывается, от 10 до 29 показывается с пометкой, от 30 показывается без пометки"
+              fetchpriority="high"
+            >
+          </figure>
+        </div>
+      </section>
+      <div class="container">
+        <p class="status status--loading" id="status" role="status">Загружаем данные…</p>
+      </div>
+      <div id="role-content">
+      <section class="section" aria-labelledby="experience-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="experience-title">Вилка по уровням опыта</h2>
+          </div>
+          <div class="chart-box">
+            <h3 class="chart-box__title">Зарплата в год, доллары США</h3>
+            <p class="chart-box__legend">
+              <span class="chart-box__key">от Q1 до Q3</span>
+              <span class="chart-box__key chart-box__key--median">медиана</span>
+            </p>
+            <div class="chart-box__canvas">
+              <canvas id="experience-chart" role="img" aria-label="Вилка и медиана для четырёх уровней опыта, значения приведены в таблице под графиком"></canvas>
+            </div>
+            <p class="chart-box__caption" id="experience-caption"></p>
+            <details class="chart-box__table">
+              <summary class="chart-box__summary">Показать таблицей</summary>
+              <div id="experience-table"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="explain-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="explain-title">Что видно по этой должности</h2>
+          </div>
+          <p class="section__text" id="role-findings"></p>
+          <p class="section__text">Столбец на графике начинается в нижнем квартиле Q1 и заканчивается в верхнем квартиле Q3. Внутри него лежит половина записей соответствующего уровня, ромб отмечает медиану. Высокий столбец означает, что внутри уровня условия сильно различаются. Обычно это связано со страной и размером компании: в набор попали и небольшие команды, и крупные корпорации.</p>
+          <p class="section__text">Соседние столбцы часто перекрываются. Это нормально: хорошо оплачиваемый специалист среднего уровня может получать больше, чем старший специалист в другой компании. Поэтому сравнивайте медианы, а границы вилки используйте как описание разброса. Перед выводами посмотрите число записей в таблице. Если на уровне меньше 30 записей, пара новых анкет способна заметно сдвинуть медиану. Уровни, где записей меньше 10, на графике пропущены, а в таблице отмечены словами «нет данных».</p>
+          <p class="section__text">
+            <button class="button button--link" type="button" data-modal-open="modal-range" aria-haspopup="dialog">Как читать вилку</button>
+            <button class="button button--link" type="button" data-modal-open="modal-codes" aria-haspopup="dialog">Расшифровка уровней</button>
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="top-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="top-title">Где платят больше</h2>
+            <p>До пяти стран с самой высокой медианой. Учитывается страна компании, а не место жительства сотрудника. Страна попадает в список, если по должности в ней есть хотя бы 10 записей.</p>
+          </div>
+          <div class="chart-box">
+            <div id="countries-table"></div>
+            <p class="chart-box__caption" id="countries-caption"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="similar-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="similar-title">Похожие должности</h2>
+            <p>Должности того же направления с самой близкой медианой. Сходство задач при этом не проверялось: в наборе нет описания обязанностей.</p>
+          </div>
+          <div class="section__grid" id="similar-roles"></div>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <p class="footer__title">Источник данных</p>
+          <p>
+            Набор <a class="footer__link" href="https://www.kaggle.com/datasets/msjahid/global-ai-ml-and-data-science-salaries">Global AI, ML, and Data Science Salaries</a>
+            (Kaggle, автор msjahid), первоисточник ai-jobs.net. Условия использования: общественное достояние,
+            <a class="footer__link" href="https://creativecommons.org/publicdomain/zero/1.0/deed.ru">лицензия CC0</a>.
+          </p>
+        </div>
+        <div>
+          <p class="footer__title">Назначение</p>
+          <p>Сайт описывает зарплаты в сфере данных и ИИ за 2020–2024 годы. Он носит справочный характер и не даёт советов о выборе работы.</p>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <ul class="footer__list">
+            <li><a class="footer__link" href="./index.html">Главная</a></li>
+            <li><a class="footer__link" href="./roles.html">Должности</a></li>
+            <li><a class="footer__link" href="./countries.html">Страны</a></li>
+            <li><a class="footer__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="footer__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="footer__link" href="./about.html">О данных</a></li>
+            <li><a class="footer__link" href="https://github.com/GGrinex/it-salary-analytics">Код на GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="modal-range" role="dialog" aria-modal="true" aria-labelledby="modal-range-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-range-title">Как читать зарплатную вилку</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p>Девять аналитиков получают, тысяч долларов в год: 62, 74, 81, 93, 104, 118, 127, 141 и 186.</p>
+          <ul class="list">
+            <li>Медиана равна 104: четыре человека получают меньше, четыре больше.</li>
+            <li>Нижний квартиль Q1 равен 81. Примерно четверть зарплат лежит ниже.</li>
+            <li>Верхний квартиль Q3 равен 127. Примерно четверть зарплат лежит выше.</li>
+          </ul>
+          <p>Вилка от 81 до 127 описывает середину группы. Среднее здесь равно 109,6: его подняла одна зарплата в 186 тысяч, а медиану она не сдвинула.</p>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="modal-codes" role="dialog" aria-modal="true" aria-labelledby="modal-codes-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-codes-title">Расшифровка кодов</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p>В исходном наборе признаки записаны короткими кодами. На сайте они заменены русскими названиями.</p>
+          <div class="data-table__scroll" role="region" aria-label="Коды набора данных" tabindex="0">
+            <table class="data-table" aria-label="Коды набора данных">
+              <thead>
+              <tr>
+                <th class="data-table__head" scope="col">Признак</th>
+                <th class="data-table__head" scope="col">Код</th>
+                <th class="data-table__head" scope="col">Значение</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">EN</td>
+                <td class="data-table__cell">начальный: первая работа или стажировка</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">MI</td>
+                <td class="data-table__cell">средний: самостоятельная работа</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">SE</td>
+                <td class="data-table__cell">старший: эксперт, ведущий специалист</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">EX</td>
+                <td class="data-table__cell">руководящий: директор, глава направления</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Тип занятости</th>
+                <td class="data-table__cell">FT / PT</td>
+                <td class="data-table__cell">полная / частичная занятость</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Тип занятости</th>
+                <td class="data-table__cell">CT / FL</td>
+                <td class="data-table__cell">контракт / фриланс</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Размер компании</th>
+                <td class="data-table__cell">S / M / L</td>
+                <td class="data-table__cell">до 50 / от 50 до 250 / больше 250 сотрудников</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Удалённая работа</th>
+                <td class="data-table__cell">0 / 50 / 100</td>
+                <td class="data-table__cell">офис / гибрид / полностью удалённо</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="modal-favorites" role="dialog" aria-modal="true" aria-labelledby="modal-favorites-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-favorites-title">Избранные должности</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p id="favorites-message" role="status"></p>
+          <div id="favorites-content"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

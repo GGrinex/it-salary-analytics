@@ -1,0 +1,8 @@
+.breadcrumbs__item {
+  color: var(--color-muted);
+}
+
+.breadcrumbs__item + .breadcrumbs__item::before {
+  content: "/";
+  margin-right: 8px;
+}

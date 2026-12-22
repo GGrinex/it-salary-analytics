@@ -1,0 +1,23 @@
+.header__favorites {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .header__favorites {
+    padding-inline: 12px;
+  }
+}
+
+.header__favorites:hover {
+  background: var(--color-tint);
+}

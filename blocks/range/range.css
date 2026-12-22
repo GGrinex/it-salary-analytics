@@ -1,0 +1,13 @@
+/* Полоса вилки: дорожка, отрезок Q1–Q3 и отметка медианы. Положение задаёт скрипт через переменные. */
+.range {
+  position: relative;
+  height: 32px;
+}
+
+.range::before {
+  content: "";
+  position: absolute;
+  inset: 14px 0;
+  border-radius: 2px;
+  background: var(--color-line);
+}

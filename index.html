@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Зарплаты в сфере данных и ИИ: медианы и вилки по должностям и странам</title>
+    <meta name="description" content="Медианные зарплаты и вилки для 86 должностей и 19 стран в сфере данных и искусственного интеллекта, 2020–2024 годы.">
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./js/layout.js"></script>
+    <script type="module" src="./js/pages/index.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="header__logo" href="./index.html">
+          <img class="header__mark" src="./images/favicon.svg" width="32" height="32" alt="">
+          IT-зарплаты
+        </a>
+        <button class="header__favorites" id="favorites-open" type="button" data-modal-open="modal-favorites" aria-haspopup="dialog">
+          <span class="header__favorites-text">Избранное</span>
+          <svg class="header__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>
+          <span id="favorites-count">0</span>
+        </button>
+        <button class="header__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+          <span class="header__bars"></span>
+        </button>
+        <nav class="header__nav" id="menu" aria-label="Основная навигация">
+          <ul class="header__list">
+            <li><a class="header__link header__link--active" href="./index.html" aria-current="page">Главная</a></li>
+            <li><a class="header__link" href="./roles.html">Должности</a></li>
+            <li><a class="header__link" href="./countries.html">Страны</a></li>
+            <li><a class="header__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="header__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="header__link" href="./about.html">О данных</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero hero--dark">
+        <div class="container hero__inner">
+          <div class="hero__body">
+            <h1>Сколько платят в сфере данных и искусственного интеллекта</h1>
+            <p class="hero__lead">Медианы и зарплатные вилки для 86 должностей и 19 стран. Без регистрации, с числом записей рядом с каждой цифрой.</p>
+            <p>
+              <span class="hero__value" id="hero-median">…</span>
+              <span class="hero__caption" id="hero-caption"></span>
+            </p>
+            <div class="hero__actions">
+              <a class="button button--accent" href="./roles.html">Найти должность</a>
+            </div>
+          </div>
+          <figure class="hero__figure">
+            <img
+              src="./images/distribution-800.webp"
+              srcset="./images/distribution-480.webp 480w, ./images/distribution-800.webp 800w, ./images/distribution-1280.webp 1280w"
+              sizes="(min-width: 1280px) 460px, (min-width: 768px) 40vw, calc(100vw - 48px)"
+              width="800"
+              height="600"
+              alt="Распределение 40 332 зарплат: больше всего записей от 100 до 160 тысяч долларов, середина между Q1 и Q3 выделена оранжевым"
+              fetchpriority="high"
+            >
+          </figure>
+        </div>
+      </section>
+      <div class="container">
+        <p class="status status--loading" id="status" role="status">Загружаем данные…</p>
+      </div>
+      <section class="section" aria-labelledby="kpi-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="kpi-title">Что внутри набора</h2>
+            <p>Сервис описывает только сферу данных, ИИ и машинного обучения. По этим цифрам нельзя судить обо всём рынке ИТ.</p>
+          </div>
+          <dl class="kpi">
+            <div class="kpi__item">
+              <dt class="kpi__label">Записей о зарплате</dt>
+              <dd class="kpi__value" id="kpi-records">…</dd>
+              <dd class="kpi__note">из них 90,8 % пришлись на компании США</dd>
+            </div>
+            <div class="kpi__item">
+              <dt class="kpi__label">Полностью удалённая работа</dt>
+              <dd class="kpi__value" id="kpi-remote">…</dd>
+              <dd class="kpi__note">в 2022 году доля была 53,5 %</dd>
+            </div>
+            <div class="kpi__item">
+              <dt class="kpi__label">Половина зарплат лежит в диапазоне</dt>
+              <dd class="kpi__value" id="kpi-range">…</dd>
+              <dd class="kpi__note">до вычета налогов, в год</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="start-title">
+        <div class="container section__split">
+          <div class="section__stack">
+            <h2 id="start-title">С чего начать</h2>
+            <p>Начните с каталога: найдите свою должность по английскому или русскому названию и посмотрите медиану. Затем откройте карточку. В ней видно, как вилка меняется от начального уровня до руководящего и в каких странах платят больше.</p>
+            <p>Дальше проверьте страну. Она меняет картину сильнее, чем опыт: медианы Канады и Испании различаются почти в три раза. Раздел «Годы и формат» показывает, что стоит за ростом медианы с 2020 года.</p>
+            <p>Последний шаг: форма оценки. Она собирает должность, опыт и страну в один запрос и сразу сообщает, хватает ли записей для ответа. Если их мало, форма предложит более широкий срез.</p>
+          </div>
+          <figure class="picture">
+            <img
+              src="./images/experience-levels-800.webp"
+              srcset="./images/experience-levels-480.webp 480w, ./images/experience-levels-800.webp 800w, ./images/experience-levels-1280.webp 1280w"
+              sizes="(min-width: 1280px) 460px, (min-width: 768px) 40vw, calc(100vw - 48px)"
+              width="800"
+              height="600"
+              alt="Вилки по уровням опыта: медиана растёт с 95 тысяч долларов на начальном уровне до 198 тысяч на руководящем"
+              loading="lazy"
+            >
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="popular-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="popular-title">Три самые частые должности</h2>
+            <p>Полоса показывает вилку, ромб отмечает медиану. Шкала у всех карточек одна, поэтому их можно сравнивать.</p>
+          </div>
+          <div class="section__grid" id="popular-roles"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <div class="container section__split">
+          <div class="section__stack">
+            <h2 id="faq-title">Как читать зарплатную вилку</h2>
+            <div class="faq">
+              <details class="faq__item" open>
+                <summary class="faq__question">Почему медиана, а не среднее?</summary>
+                <p class="faq__answer">Среднее по набору равно 160 759 $, медиана 150 000 $. Среднее выше, потому что его тянут вверх редкие большие суммы: максимум в наборе достигает 800 000 $. Медиана делит записи пополам и на такие суммы почти не реагирует.</p>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__question">Что означают Q1 и Q3?</summary>
+                <p class="faq__answer">Это границы средней половины записей. Четверть зарплат ниже Q1, четверть выше Q3. Чем дальше границы друг от друга, тем сильнее различаются условия внутри одной группы.</p>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__question">Зачем рядом указано число записей?</summary>
+                <p class="faq__answer">По нему видно, насколько можно доверять цифре. Медиана по 4 607 записям Data Analyst устойчива. По 20 записям она заметно сдвинется, если добавить ещё две-три.</p>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__question">Это официальная статистика?</summary>
+                <p class="faq__answer">Нет. Набор составлен из анонимных добровольных отчётов, поэтому состав участников случаен. Сервис носит справочный характер и не даёт рекомендаций по выбору работы, переговорам о зарплате и вложениям в обучение.</p>
+              </details>
+            </div>
+            <button class="button button--secondary" type="button" data-modal-open="modal-range" aria-haspopup="dialog">Разобрать пример</button>
+          </div>
+          <figure class="picture">
+            <img
+              src="./images/range-scheme-800.webp"
+              srcset="./images/range-scheme-480.webp 480w, ./images/range-scheme-800.webp 800w, ./images/range-scheme-1280.webp 1280w"
+              sizes="(min-width: 1280px) 460px, (min-width: 768px) 40vw, calc(100vw - 48px)"
+              width="800"
+              height="600"
+              alt="Схема зарплатной вилки на девяти зарплатах: Q1 равен 81, медиана 104, Q3 127 тысяч долларов"
+              loading="lazy"
+            >
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="cta">
+            <div class="cta__body">
+              <h2 id="cta-title">Найдите свою должность</h2>
+              <p>В каталоге 86 должностей с поиском, фильтрами по опыту и размеру компании.</p>
+            </div>
+            <a class="button button--accent" href="./roles.html">Открыть каталог</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <p class="footer__title">Источник данных</p>
+          <p>
+            Набор <a class="footer__link" href="https://www.kaggle.com/datasets/msjahid/global-ai-ml-and-data-science-salaries">Global AI, ML, and Data Science Salaries</a>
+            (Kaggle, автор msjahid), первоисточник ai-jobs.net. Условия использования: общественное достояние,
+            <a class="footer__link" href="https://creativecommons.org/publicdomain/zero/1.0/deed.ru">лицензия CC0</a>.
+          </p>
+        </div>
+        <div>
+          <p class="footer__title">Назначение</p>
+          <p>Сайт описывает зарплаты в сфере данных и ИИ за 2020–2024 годы. Он носит справочный характер и не даёт советов о выборе работы.</p>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <ul class="footer__list">
+            <li><a class="footer__link" href="./index.html">Главная</a></li>
+            <li><a class="footer__link" href="./roles.html">Должности</a></li>
+            <li><a class="footer__link" href="./countries.html">Страны</a></li>
+            <li><a class="footer__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="footer__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="footer__link" href="./about.html">О данных</a></li>
+            <li><a class="footer__link" href="https://github.com/GGrinex/it-salary-analytics">Код на GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="modal-range" role="dialog" aria-modal="true" aria-labelledby="modal-range-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-range-title">Как читать зарплатную вилку</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p>Девять аналитиков получают, тысяч долларов в год: 62, 74, 81, 93, 104, 118, 127, 141 и 186.</p>
+          <ul class="list">
+            <li>Медиана равна 104: четыре человека получают меньше, четыре больше.</li>
+            <li>Нижний квартиль Q1 равен 81. Примерно четверть зарплат лежит ниже.</li>
+            <li>Верхний квартиль Q3 равен 127. Примерно четверть зарплат лежит выше.</li>
+          </ul>
+          <p>Вилка от 81 до 127 описывает середину группы. Среднее здесь равно 109,6: его подняла одна зарплата в 186 тысяч, а медиану она не сдвинула.</p>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="modal-role" role="dialog" aria-modal="true" aria-labelledby="role-modal-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="role-modal-title">Должность</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content" id="role-modal-content"></div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="modal-favorites" role="dialog" aria-modal="true" aria-labelledby="modal-favorites-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-favorites-title">Избранные должности</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p id="favorites-message" role="status"></p>
+          <div id="favorites-content"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

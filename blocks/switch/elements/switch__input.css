@@ -1,0 +1,14 @@
+.switch__input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch__input:checked + .switch__label {
+  background: var(--color-primary);
+  color: var(--color-on-dark);
+}
+
+.switch__input:focus-visible + .switch__label {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}

@@ -1,0 +1,6 @@
+.result__factor {
+  display: grid;
+  gap: var(--space-xs);
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--color-line);
+}

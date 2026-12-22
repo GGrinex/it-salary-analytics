@@ -1,0 +1,5 @@
+.compare {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: var(--space-m);
+}

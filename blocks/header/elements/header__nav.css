@@ -1,0 +1,13 @@
+.header__nav {
+  display: none;
+  flex-basis: 100%;
+  padding-block: var(--space-xs) var(--space-s);
+}
+
+@media (min-width: 1280px) {
+  .header__nav {
+    display: block;
+    flex-basis: auto;
+    padding: 0;
+  }
+}

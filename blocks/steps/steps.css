@@ -1,0 +1,13 @@
+.steps {
+  display: grid;
+  gap: var(--space-m);
+  list-style: none;
+  counter-reset: step;
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m) var(--gutter);
+  }
+}

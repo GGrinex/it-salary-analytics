@@ -1,0 +1,6 @@
+.section__head {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: 72ch;
+  margin-bottom: var(--space-m);
+}

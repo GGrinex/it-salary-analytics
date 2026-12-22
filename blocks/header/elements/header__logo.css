@@ -1,0 +1,12 @@
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch);
+  margin-right: auto;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.0625rem;
+  color: var(--color-text);
+  text-decoration: none;
+}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>О данных: источник, подготовка и ограничения | IT-зарплаты</title>
+    <meta name="description" content="Откуда взяты данные о зарплатах, как они подготовлены, какие у них ограничения. Глоссарий из 10 терминов.">
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./style.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "Global AI, ML, and Data Science Salaries: агрегаты по должностям и странам",
+        "description": "Медианы, квартили и число записей о зарплатах в сфере данных, искусственного интеллекта и машинного обучения за 2020–2024 годы. Подготовлено из набора Kaggle, 40 332 записи.",
+        "url": "https://ggrinex.github.io/it-salary-analytics/about.html",
+        "isBasedOn": "https://www.kaggle.com/datasets/msjahid/global-ai-ml-and-data-science-salaries",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "temporalCoverage": "2020/2024",
+        "inLanguage": "ru",
+        "isAccessibleForFree": true,
+        "creator": {
+          "@type": "Person",
+          "name": "GGrinex",
+          "url": "https://github.com/GGrinex"
+        },
+        "variableMeasured": [
+          "Зарплата в долларах США",
+          "Уровень опыта",
+          "Должность",
+          "Страна компании",
+          "Доля удалённой работы",
+          "Размер компании"
+        ],
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://ggrinex.github.io/it-salary-analytics/data/roles.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://ggrinex.github.io/it-salary-analytics/data/countries.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://ggrinex.github.io/it-salary-analytics/data/market.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://ggrinex.github.io/it-salary-analytics/data/quartiles.json"
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="./js/layout.js"></script>
+    <script type="module" src="./js/pages/about.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="header__logo" href="./index.html">
+          <img class="header__mark" src="./images/favicon.svg" width="32" height="32" alt="">
+          IT-зарплаты
+        </a>
+        <button class="header__favorites" id="favorites-open" type="button" data-modal-open="modal-favorites" aria-haspopup="dialog">
+          <span class="header__favorites-text">Избранное</span>
+          <svg class="header__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>
+          <span id="favorites-count">0</span>
+        </button>
+        <button class="header__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+          <span class="header__bars"></span>
+        </button>
+        <nav class="header__nav" id="menu" aria-label="Основная навигация">
+          <ul class="header__list">
+            <li><a class="header__link" href="./index.html">Главная</a></li>
+            <li><a class="header__link" href="./roles.html">Должности</a></li>
+            <li><a class="header__link" href="./countries.html">Страны</a></li>
+            <li><a class="header__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="header__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="header__link header__link--active" href="./about.html" aria-current="page">О данных</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__inner">
+          <div class="hero__body">
+            <h1>О данных и проекте</h1>
+            <p class="hero__lead">Откуда взяты 40 332 записи, что с ними сделано и на какие вопросы они не отвечают. Сервис описывает только сферу данных, ИИ и машинного обучения.</p>
+            <p>Сайт носит справочный характер. Он не даёт рекомендаций по выбору работы, переговорам о зарплате и вложениям в образование.</p>
+          </div>
+          <figure class="hero__figure">
+            <img
+              src="./images/data-path-800.webp"
+              srcset="./images/data-path-480.webp 480w, ./images/data-path-800.webp 800w, ./images/data-path-1280.webp 1280w"
+              sizes="(min-width: 1280px) 460px, (min-width: 768px) 40vw, calc(100vw - 48px)"
+              width="800"
+              height="600"
+              alt="Путь данных: файл CSV с Kaggle, проверка, расчёт медиан и квартилей, четыре файла JSON"
+              fetchpriority="high"
+            >
+          </figure>
+        </div>
+      </section>
+      <div class="container">
+        <p class="status status--loading" id="status" role="status">Загружаем данные…</p>
+      </div>
+      <section class="section" aria-labelledby="source-title">
+        <div class="container section__split">
+          <div class="section__stack">
+            <h2 id="source-title">Источник и версия набора</h2>
+            <p>Использован набор <a href="https://www.kaggle.com/datasets/msjahid/global-ai-ml-and-data-science-salaries">Global AI, ML, and Data Science Salaries</a>, который опубликовал на Kaggle автор msjahid. Версия от 29 августа 2024 года, поэтому 2024 год неполный. Первичные данные собрал сайт ai-jobs.net.</p>
+            <p>Набор передан в общественное достояние по лицензии CC0: его можно использовать и изменять без разрешения.</p>
+            <p>Подготовленные файлы лежат в открытом доступе: <a href="./data/roles.json">roles.json</a>, <a href="./data/countries.json">countries.json</a>, <a href="./data/market.json">market.json</a>, <a href="./data/quartiles.json">quartiles.json</a>.</p>
+          </div>
+          <div class="chart-box" id="dataset-table"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="prepare-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="prepare-title">Как готовили данные</h2>
+            <p>Все шаги записаны в <a href="https://colab.research.google.com/github/GGrinex/it-salary-analytics/blob/main/notebooks/data_preparation.ipynb">блокноте Google Colab</a>, его можно запустить и получить те же файлы.</p>
+          </div>
+          <ol class="steps">
+            <li class="steps__item">
+              <h3 class="steps__title">Проверка</h3>
+              <p>В 11 столбцах нет пропусков и неизвестных кодов. Нулевых и отрицательных зарплат тоже нет: минимум равен 15 000 $, максимум 800 000 $.</p>
+            </li>
+            <li class="steps__item">
+              <h3 class="steps__title">Расшифровка</h3>
+              <p>Коды опыта, размера компании и формата работы получили русские названия. Для стран рядом с названием сохранён код ISO.</p>
+              <button class="button button--link" type="button" data-modal-open="modal-codes" aria-haspopup="dialog">Посмотреть коды</button>
+            </li>
+            <li class="steps__item">
+              <h3 class="steps__title">Повторы оставлены</h3>
+              <p>Полностью совпадают 19 925 строк, это 49,4 %. Номера записи и названия компании в наборе нет, поэтому отличить ошибку от двух людей с одинаковым окладом нельзя. Если убрать повторы, медиана снизится со 150 000 до 144 000 $.</p>
+            </li>
+            <li class="steps__item">
+              <h3 class="steps__title">Страна компании</h3>
+              <p>В наборе есть страна сотрудника и страна компании. Выбрана вторая: оклад назначает работодатель. Различаются они в 136 записях.</p>
+            </li>
+            <li class="steps__item">
+              <h3 class="steps__title">Пороги</h3>
+              <p>В каталог и рейтинг вошли должности и страны с числом записей от 20. Квартили для отдельных срезов считаются от 10 записей.</p>
+            </li>
+            <li class="steps__item">
+              <h3 class="steps__title">Расчёт</h3>
+              <p>По каждой группе найдены медиана и квартили. Среднее не показывается как основной результат, потому что редкие высокие зарплаты его завышают.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="limits-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="limits-title">Ограничения набора</h2>
+          </div>
+          <ul class="list">
+            <li>Выборка добровольная и анонимная. Проверить отдельную запись нельзя, а состав участников не повторяет состав рынка.</li>
+            <li>Охвачены данные, ИИ и машинное обучение. Тестировщиков, дизайнеров и администраторов здесь почти нет.</li>
+            <li>На США приходится 90,8 % записей. Общая медиана описывает прежде всего американский рынок.</li>
+            <li>Годы представлены неравномерно: 75 записей в 2020-м и 29 859 в 2024-м.</li>
+            <li>Нет навыков, требований, вакансий и названий компаний. Связать зарплату с технологией по этим данным невозможно.</li>
+            <li>Не учтены налоги, премии и стоимость жизни.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="glossary-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="glossary-title">Глоссарий</h2>
+          </div>
+          <dl class="glossary">
+            <div class="glossary__item">
+              <dt class="glossary__term">Медиана</dt>
+              <dd>Значение, которое делит упорядоченный список пополам. Если выстроить зарплаты от меньшей к большей, медиана окажется посередине. Она устойчива: одна зарплата в 800 000 $ почти не меняет медиану, но заметно поднимает среднее. По всему набору медиана равна 150 000 $.</dd>
+            </div>
+            <div class="glossary__item">
+              <dt class="glossary__term">Квартиль</dt>
+              <dd>Граница, отделяющая четверть упорядоченных значений. Ниже первого квартиля Q1 лежит 25 % записей, ниже третьего Q3 лежит 75 %. Второй квартиль совпадает с медианой. В этом наборе Q1 равен 110 000 $, а Q3 равен 200 000 $: столько получают на границах средней половины.</dd>
+            </div>
+            <div class="glossary__item">
+              <dt class="glossary__term">Межквартильный размах</dt>
+              <dd>Разность между Q3 и Q1. Показывает, насколько широка средняя половина значений, и не зависит от крайних случаев. Для всего набора он составляет 90 000 $. Чем больше размах, тем сильнее различаются зарплаты внутри группы и тем осторожнее нужно читать медиану.</dd>
+            </div>
+            <div class="glossary__item">
+              <dt class="glossary__term">Зарплатная вилка</dt>
+              <dd>Диапазон, в котором лежит типичная зарплата группы. На этом сайте вилкой называется промежуток от Q1 до Q3, то есть средняя половина записей. В объявлениях о работе словом «вилка» называют другое: предложенный работодателем минимум и максимум.</dd>
+            </div>
+            <div class="glossary__item">
+              <dt class="glossary__term">Уровень опыта</dt>
+              <dd>Ступень квалификации из четырёх значений: начальный, средний, старший и руководящий. Число лет стажа в наборе не указано, поэтому границы между уровнями условны. В одной компании старшим назовут специалиста с тремя годами опыта, в другой потребуется вдвое больше.</dd>
+            </div>
+            <div class="glossary__item">
+              <dt class="glossary__term">Тип занятости</dt>
+              <dd>Форма договора: полная занятость, частичная, контракт или фриланс. В наборе почти всё приходится на полную занятость, 99,7 % записей. На остальные три типа вместе остаётся 129 записей, поэтому отдельного раздела о типах занятости на сайте нет.</dd>
+            </div>
+            <div class="glossary__item">
+              <dt class="glossary__term">Доля удалённой работы</dt>
+              <dd>Признак с тремя значениями: 0 означает работу в офисе, 50 гибридный формат, 100 полностью удалённую работу. Доля относится к рабочему времени сотрудника. На сайте показатель «удалённая работа» считает только записи со значением 100, их 22,2 %.</dd>
+            </div>
+            <div class="glossary__item">
+              <dt class="glossary__term">Размер компании</dt>
+              <dd>Среднее число сотрудников за год. До 50 человек компания считается малой, от 50 до 250 средней, больше 250 крупной. На средние компании приходится 95,7 % записей, поэтому выводы о малых и крупных менее надёжны. В исходном наборе размер записан буквами S, M и L.</dd>
+            </div>
+            <div class="glossary__item">
+              <dt class="glossary__term">Добровольная выборка</dt>
+              <dd>Данные от тех, кто сам решил рассказать о зарплате. Такая выборка не повторяет состав рынка: кто-то отвечает охотнее, а некоторые страны почти не представлены. По ней можно сравнивать группы внутри набора, но нельзя вычислить среднюю зарплату в стране.</dd>
+            </div>
+            <div class="glossary__item">
+              <dt class="glossary__term">Пересчёт в доллары</dt>
+              <dd>Зарплаты в других валютах переведены в доллары США по среднему курсу соответствующего года. Пересчёт выполнен авторами набора. Он затрагивает 4,7 % записей. Если местная валюта за год подешевела, долларовая сумма снизится, даже когда оклад сотрудника не изменился.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="authors-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="authors-title">Автор, лицензии и изображения</h2>
+          </div>
+          <p class="section__text">Сайт разработан в рамках курсовой работы по дисциплине «WEB-дизайн», ПГУ им. Т.Г. Шевченко, экономический факультет, 2026 год. Исходный код опубликован на <a href="https://github.com/GGrinex/it-salary-analytics">GitHub</a> под лицензией MIT.</p>
+          <p class="section__text">Иллюстрации построены автором по данным набора и распространяются по той же лицензии. Контуры стран взяты из общедоступного набора <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Шрифты Montserrat и Open Sans распространяются по лицензии SIL Open Font License 1.1, библиотека графиков Chart.js по лицензии MIT.</p>
+          <p class="section__text"><a class="button" href="./index.html">Вернуться на главную</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <p class="footer__title">Источник данных</p>
+          <p>
+            Набор <a class="footer__link" href="https://www.kaggle.com/datasets/msjahid/global-ai-ml-and-data-science-salaries">Global AI, ML, and Data Science Salaries</a>
+            (Kaggle, автор msjahid), первоисточник ai-jobs.net. Условия использования: общественное достояние,
+            <a class="footer__link" href="https://creativecommons.org/publicdomain/zero/1.0/deed.ru">лицензия CC0</a>.
+          </p>
+        </div>
+        <div>
+          <p class="footer__title">Назначение</p>
+          <p>Сайт описывает зарплаты в сфере данных и ИИ за 2020–2024 годы. Он носит справочный характер и не даёт советов о выборе работы.</p>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <ul class="footer__list">
+            <li><a class="footer__link" href="./index.html">Главная</a></li>
+            <li><a class="footer__link" href="./roles.html">Должности</a></li>
+            <li><a class="footer__link" href="./countries.html">Страны</a></li>
+            <li><a class="footer__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="footer__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="footer__link" href="./about.html">О данных</a></li>
+            <li><a class="footer__link" href="https://github.com/GGrinex/it-salary-analytics">Код на GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="modal-codes" role="dialog" aria-modal="true" aria-labelledby="modal-codes-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-codes-title">Расшифровка кодов</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p>В исходном наборе признаки записаны короткими кодами. На сайте они заменены русскими названиями.</p>
+          <div class="data-table__scroll" role="region" aria-label="Коды набора данных" tabindex="0">
+            <table class="data-table" aria-label="Коды набора данных">
+              <thead>
+              <tr>
+                <th class="data-table__head" scope="col">Признак</th>
+                <th class="data-table__head" scope="col">Код</th>
+                <th class="data-table__head" scope="col">Значение</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">EN</td>
+                <td class="data-table__cell">начальный: первая работа или стажировка</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">MI</td>
+                <td class="data-table__cell">средний: самостоятельная работа</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">SE</td>
+                <td class="data-table__cell">старший: эксперт, ведущий специалист</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">EX</td>
+                <td class="data-table__cell">руководящий: директор, глава направления</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Тип занятости</th>
+                <td class="data-table__cell">FT / PT</td>
+                <td class="data-table__cell">полная / частичная занятость</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Тип занятости</th>
+                <td class="data-table__cell">CT / FL</td>
+                <td class="data-table__cell">контракт / фриланс</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Размер компании</th>
+                <td class="data-table__cell">S / M / L</td>
+                <td class="data-table__cell">до 50 / от 50 до 250 / больше 250 сотрудников</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Удалённая работа</th>
+                <td class="data-table__cell">0 / 50 / 100</td>
+                <td class="data-table__cell">офис / гибрид / полностью удалённо</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="modal-favorites" role="dialog" aria-modal="true" aria-labelledby="modal-favorites-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-favorites-title">Избранные должности</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p id="favorites-message" role="status"></p>
+          <div id="favorites-content"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

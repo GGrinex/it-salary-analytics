@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог должностей в сфере данных и ИИ | IT-зарплаты</title>
+    <meta name="description" content="Каталог из 86 должностей: медианная зарплата, вилка и число записей. Поиск, фильтры по опыту и размеру компании.">
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./js/layout.js"></script>
+    <script type="module" src="./js/pages/roles.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="header__logo" href="./index.html">
+          <img class="header__mark" src="./images/favicon.svg" width="32" height="32" alt="">
+          IT-зарплаты
+        </a>
+        <button class="header__favorites" id="favorites-open" type="button" data-modal-open="modal-favorites" aria-haspopup="dialog">
+          <span class="header__favorites-text">Избранное</span>
+          <svg class="header__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>
+          <span id="favorites-count">0</span>
+        </button>
+        <button class="header__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+          <span class="header__bars"></span>
+        </button>
+        <nav class="header__nav" id="menu" aria-label="Основная навигация">
+          <ul class="header__list">
+            <li><a class="header__link" href="./index.html">Главная</a></li>
+            <li><a class="header__link header__link--active" href="./roles.html" aria-current="page">Должности</a></li>
+            <li><a class="header__link" href="./countries.html">Страны</a></li>
+            <li><a class="header__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="header__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="header__link" href="./about.html">О данных</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__inner">
+          <div class="hero__body">
+            <h1>Каталог должностей</h1>
+            <p class="hero__lead">Здесь собраны 86 должностей, по каждой из которых есть не меньше 20 записей. Ищите по английскому или русскому названию: подойдут и Data Analyst, и «аналитик».</p>
+            <div class="field field--wide">
+              <label class="field__label" for="search">Название должности</label>
+              <input class="field__control" id="search" type="search" placeholder="Например, Data Analyst" autocomplete="off">
+            </div>
+          </div>
+          <figure class="hero__figure">
+            <img
+              src="./images/role-medians-800.webp"
+              srcset="./images/role-medians-480.webp 480w, ./images/role-medians-800.webp 800w, ./images/role-medians-1280.webp 1280w"
+              sizes="(min-width: 1280px) 460px, (min-width: 768px) 40vw, calc(100vw - 48px)"
+              width="800"
+              height="600"
+              alt="Медианы 86 должностей по шести направлениям: у машинного обучения и инженерии они в основном выше 125 тысяч долларов, у бизнес-аналитики ниже 150 тысяч"
+              fetchpriority="high"
+            >
+          </figure>
+        </div>
+      </section>
+      <section class="section" id="catalog" aria-labelledby="filters-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="filters-title">Фильтры и сортировка</h2>
+            <p>Фильтр меняет не только список, но и цифры в карточках: медиана и вилка пересчитываются для выбранного уровня опыта и размера компании. Если в таком срезе меньше 10 записей, карточка скрывается, а её отсутствие отмечается в строке под фильтрами.</p>
+            <p><button class="button button--link" type="button" data-modal-open="modal-codes" aria-haspopup="dialog">Что означают уровни и размеры</button></p>
+          </div>
+          <form class="filters" id="filters">
+            <div class="field">
+              <label class="field__label" for="experience">Уровень опыта</label>
+              <select class="field__control" id="experience" name="experience">
+                <option value="">Любой</option>
+                <option value="EN">Начальный</option>
+                <option value="MI">Средний</option>
+                <option value="SE">Старший</option>
+                <option value="EX">Руководящий</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="size">Размер компании</label>
+              <select class="field__control" id="size" name="size">
+                <option value="">Любой</option>
+                <option value="S">Малая, до 50</option>
+                <option value="M">Средняя, 50–250</option>
+                <option value="L">Крупная, больше 250</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="sort">Сортировка</label>
+              <select class="field__control" id="sort" name="sort">
+                <option value="count-desc">Больше записей</option>
+                <option value="count-asc">Меньше записей</option>
+                <option value="median-desc">Выше медиана</option>
+                <option value="median-asc">Ниже медиана</option>
+              </select>
+            </div>
+            <button class="button button--secondary" type="reset">Сбросить</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="container">
+        <p class="status status--loading" id="status" role="status">Загружаем данные…</p>
+      </div>
+      <section class="section" aria-labelledby="list-title">
+        <div class="container">
+          <h2 id="list-title">Должности</h2>
+          <p class="status" id="roles-summary" role="status"></p>
+          <div class="section__grid" id="roles-list"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="note-title">
+        <div class="container">
+          <aside class="note">
+            <h2 id="note-title">Почему у разных должностей разный разброс</h2>
+            <p>У Analytics Engineer вилка узкая: от 118 812 до 180 000 $. Название описывает понятный набор задач. У AI Engineer границы шире: от 100 000 до 210 000 $. Так могут называть и тех, кто подключает готовые модели, и тех, кто строит системы с нуля. Ещё одна причина: внутри должности смешаны уровни опыта и страны. Выберите уровень в фильтре, и часть разброса исчезнет.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="pages-title">
+        <div class="container section__stack">
+          <h2 id="pages-title">Страницы каталога</h2>
+          <nav class="pagination" id="pagination" aria-label="Страницы каталога"></nav>
+          <p class="section__text">На странице 12 должностей. Всего в наборе 227 названий, но у 141 из них меньше 20 записей. Они не показаны, потому что медиана по нескольким записям случайна. Каталог при этом охватывает 97,8 % всех записей. Самая высокая медиана у Engineering Manager, 251 000 $, самая низкая у Insight Analyst, 55 809 $. Но во второй группе всего 42 записи, так что точное место в конце списка ей не гарантировано. Когда определитесь с должностью, <a href="./countries.html">сравните страны</a>.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <p class="footer__title">Источник данных</p>
+          <p>
+            Набор <a class="footer__link" href="https://www.kaggle.com/datasets/msjahid/global-ai-ml-and-data-science-salaries">Global AI, ML, and Data Science Salaries</a>
+            (Kaggle, автор msjahid), первоисточник ai-jobs.net. Условия использования: общественное достояние,
+            <a class="footer__link" href="https://creativecommons.org/publicdomain/zero/1.0/deed.ru">лицензия CC0</a>.
+          </p>
+        </div>
+        <div>
+          <p class="footer__title">Назначение</p>
+          <p>Сайт описывает зарплаты в сфере данных и ИИ за 2020–2024 годы. Он носит справочный характер и не даёт советов о выборе работы.</p>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <ul class="footer__list">
+            <li><a class="footer__link" href="./index.html">Главная</a></li>
+            <li><a class="footer__link" href="./roles.html">Должности</a></li>
+            <li><a class="footer__link" href="./countries.html">Страны</a></li>
+            <li><a class="footer__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="footer__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="footer__link" href="./about.html">О данных</a></li>
+            <li><a class="footer__link" href="https://github.com/GGrinex/it-salary-analytics">Код на GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="modal-codes" role="dialog" aria-modal="true" aria-labelledby="modal-codes-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-codes-title">Расшифровка кодов</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p>В исходном наборе признаки записаны короткими кодами. На сайте они заменены русскими названиями.</p>
+          <div class="data-table__scroll" role="region" aria-label="Коды набора данных" tabindex="0">
+            <table class="data-table" aria-label="Коды набора данных">
+              <thead>
+              <tr>
+                <th class="data-table__head" scope="col">Признак</th>
+                <th class="data-table__head" scope="col">Код</th>
+                <th class="data-table__head" scope="col">Значение</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">EN</td>
+                <td class="data-table__cell">начальный: первая работа или стажировка</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">MI</td>
+                <td class="data-table__cell">средний: самостоятельная работа</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">SE</td>
+                <td class="data-table__cell">старший: эксперт, ведущий специалист</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Уровень опыта</th>
+                <td class="data-table__cell">EX</td>
+                <td class="data-table__cell">руководящий: директор, глава направления</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Тип занятости</th>
+                <td class="data-table__cell">FT / PT</td>
+                <td class="data-table__cell">полная / частичная занятость</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Тип занятости</th>
+                <td class="data-table__cell">CT / FL</td>
+                <td class="data-table__cell">контракт / фриланс</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Размер компании</th>
+                <td class="data-table__cell">S / M / L</td>
+                <td class="data-table__cell">до 50 / от 50 до 250 / больше 250 сотрудников</td>
+              </tr>
+              <tr>
+                <th class="data-table__cell" scope="row">Удалённая работа</th>
+                <td class="data-table__cell">0 / 50 / 100</td>
+                <td class="data-table__cell">офис / гибрид / полностью удалённо</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="modal-role" role="dialog" aria-modal="true" aria-labelledby="role-modal-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="role-modal-title">Должность</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content" id="role-modal-content"></div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="modal-favorites" role="dialog" aria-modal="true" aria-labelledby="modal-favorites-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-favorites-title">Избранные должности</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p id="favorites-message" role="status"></p>
+          <div id="favorites-content"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

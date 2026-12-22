@@ -1,0 +1,4 @@
+.kpi__label {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}

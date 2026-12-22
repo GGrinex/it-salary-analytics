@@ -1,0 +1,6 @@
+.footer__title {
+  margin-bottom: var(--space-xs);
+  color: var(--color-on-dark);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}

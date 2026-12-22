@@ -1,0 +1,5 @@
+.switch__legend {
+  padding: 0 4px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}

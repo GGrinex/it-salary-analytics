@@ -1,0 +1,9 @@
+.footer__list {
+  display: grid;
+  list-style: none;
+}
+
+.footer__list .footer__link {
+  display: inline-block;
+  padding-block: 6px;
+}

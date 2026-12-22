@@ -1,0 +1,7 @@
+.chart-box__summary {
+  min-height: var(--touch);
+  padding-block: 10px;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}

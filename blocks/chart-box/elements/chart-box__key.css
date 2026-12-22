@@ -1,0 +1,13 @@
+.chart-box__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-box__key::before {
+  content: "";
+  width: 22px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--color-secondary);
+}

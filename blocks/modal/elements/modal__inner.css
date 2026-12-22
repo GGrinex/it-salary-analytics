@@ -1,0 +1,6 @@
+.modal__inner {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-m);
+}

@@ -1,0 +1,5 @@
+.field__error {
+  color: var(--color-error);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}

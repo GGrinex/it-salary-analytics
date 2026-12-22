@@ -1,0 +1,5 @@
+.glossary__term {
+  margin-bottom: 4px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}

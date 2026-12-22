@@ -1,0 +1,8 @@
+.role-card__value {
+  margin-top: auto;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}

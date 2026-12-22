@@ -1,0 +1,6 @@
+.result__scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}

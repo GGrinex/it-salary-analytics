@@ -1,0 +1,4 @@
+.faq {
+  max-width: 80ch;
+  border-top: 1px solid var(--color-line);
+}

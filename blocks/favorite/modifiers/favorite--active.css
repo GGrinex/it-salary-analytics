@@ -1,0 +1,4 @@
+.favorite--active .favorite__icon {
+  fill: var(--color-accent);
+  stroke: var(--color-text);
+}

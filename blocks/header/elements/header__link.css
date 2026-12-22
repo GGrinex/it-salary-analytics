@@ -1,0 +1,15 @@
+.header__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.header__link:hover {
+  background: var(--color-tint);
+}
