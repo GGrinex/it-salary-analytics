@@ -1,0 +1,6 @@
+.list {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: 76ch;
+  padding-left: 22px;
+}

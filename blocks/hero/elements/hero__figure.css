@@ -1,0 +1,4 @@
+.hero__figure {
+  overflow: hidden;
+  border-radius: var(--radius);
+}

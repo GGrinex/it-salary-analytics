@@ -1,0 +1,7 @@
+.section__text {
+  max-width: 72ch;
+}
+
+.section__text + .section__text {
+  margin-top: var(--space-s);
+}

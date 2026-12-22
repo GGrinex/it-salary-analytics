@@ -1,0 +1,5 @@
+.hero__body {
+  display: grid;
+  gap: var(--space-s);
+  justify-items: start;
+}

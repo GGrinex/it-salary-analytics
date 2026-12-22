@@ -1,0 +1,9 @@
+.hero--dark {
+  padding-block: var(--space-l);
+  background: var(--color-primary-dark);
+  color: var(--color-on-dark);
+}
+
+.hero--dark :focus-visible {
+  outline-color: var(--color-accent);
+}

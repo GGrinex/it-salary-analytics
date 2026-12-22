@@ -1,0 +1,4 @@
+.note--warning {
+  border-color: var(--color-accent);
+  background: var(--color-warning-bg);
+}
