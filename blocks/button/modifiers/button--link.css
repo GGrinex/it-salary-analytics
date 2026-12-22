@@ -1,0 +1,13 @@
+.button--link {
+  padding-inline: 0;
+  border-color: transparent;
+  background: none;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.button--link:hover {
+  background: none;
+  color: var(--color-text);
+}

@@ -1,0 +1,9 @@
+.button--accent {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+.button--accent:hover {
+  background: var(--color-surface);
+}
