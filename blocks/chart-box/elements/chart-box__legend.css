@@ -1,0 +1,6 @@
+.chart-box__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: var(--fs-small);
+}

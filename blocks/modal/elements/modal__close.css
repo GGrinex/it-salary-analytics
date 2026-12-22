@@ -1,0 +1,16 @@
+.modal__close {
+  flex: none;
+  width: var(--touch);
+  height: var(--touch);
+  margin: -8px -8px 0 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  background: var(--color-tint);
+}

@@ -1,0 +1,15 @@
+.compare__result {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-s);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+@media (min-width: 768px) {
+  .compare__result {
+    padding: var(--space-m);
+  }
+}

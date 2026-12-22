@@ -1,0 +1,5 @@
+.status {
+  min-height: 1.6em;
+  margin-block: var(--space-s);
+  color: var(--color-muted);
+}

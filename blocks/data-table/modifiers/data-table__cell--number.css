@@ -1,0 +1,4 @@
+.data-table__cell--number {
+  text-align: right;
+  white-space: nowrap;
+}

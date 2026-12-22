@@ -1,0 +1,10 @@
+.compare__fields {
+  display: grid;
+  gap: var(--space-s);
+}
+
+@media (min-width: 768px) {
+  .compare__fields {
+    grid-template-columns: repeat(2, minmax(0, 320px));
+  }
+}

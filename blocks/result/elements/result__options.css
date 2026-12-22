@@ -1,0 +1,5 @@
+.result__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}

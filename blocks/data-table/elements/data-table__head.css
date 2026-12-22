@@ -1,0 +1,7 @@
+.data-table__head {
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--color-primary);
+  text-align: left;
+  vertical-align: bottom;
+  font-weight: 600;
+}

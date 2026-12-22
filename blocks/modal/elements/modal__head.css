@@ -1,0 +1,6 @@
+.modal__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-s);
+}

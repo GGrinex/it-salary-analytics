@@ -1,0 +1,8 @@
+.chart-box__key--median::before {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--color-text);
+  border-radius: 0;
+  background: var(--color-accent);
+  transform: rotate(45deg);
+}
