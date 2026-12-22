@@ -1,0 +1,4 @@
+.glossary__item {
+  padding-top: var(--space-s);
+  border-top: 2px solid var(--color-secondary);
+}

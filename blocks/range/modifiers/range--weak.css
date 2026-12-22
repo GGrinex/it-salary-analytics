@@ -1,0 +1,4 @@
+.range--weak .range__bar {
+  border: 2px dashed var(--color-secondary);
+  background: var(--color-surface);
+}

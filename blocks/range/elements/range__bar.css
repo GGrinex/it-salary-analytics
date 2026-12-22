@@ -1,0 +1,9 @@
+.range__bar {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: var(--range-start);
+  width: var(--range-width);
+  border-radius: 4px;
+  background: var(--color-secondary);
+}

@@ -1,0 +1,21 @@
+.range__median {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--range-median);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--color-text);
+}
+
+.range__median::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-text);
+  background: var(--color-accent);
+  transform: translate(-50%, -50%) rotate(45deg);
+}

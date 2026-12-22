@@ -1,0 +1,8 @@
+.role-card__link {
+  color: var(--color-text);
+  text-decoration-color: var(--color-secondary);
+}
+
+.role-card__link:hover {
+  color: var(--color-primary);
+}

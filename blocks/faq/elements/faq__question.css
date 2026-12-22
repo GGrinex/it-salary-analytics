@@ -1,0 +1,10 @@
+.faq__question {
+  min-height: var(--touch);
+  padding-block: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq__question:hover {
+  color: var(--color-primary);
+}
