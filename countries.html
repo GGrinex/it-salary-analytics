@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Зарплаты в сфере данных и ИИ по странам | IT-зарплаты</title>
+    <meta name="description" content="Рейтинг 19 стран по медианной зарплате и числу записей, сравнение двух стран.">
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./style.css">
+    <script defer src="./js/vendor/chart.umd.min.js"></script>
+    <script type="module" src="./js/layout.js"></script>
+    <script type="module" src="./js/pages/countries.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="header__logo" href="./index.html">
+          <img class="header__mark" src="./images/favicon.svg" width="32" height="32" alt="">
+          IT-зарплаты
+        </a>
+        <button class="header__favorites" id="favorites-open" type="button" data-modal-open="modal-favorites" aria-haspopup="dialog">
+          <span class="header__favorites-text">Избранное</span>
+          <svg class="header__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>
+          <span id="favorites-count">0</span>
+        </button>
+        <button class="header__toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+          <span class="header__bars"></span>
+        </button>
+        <nav class="header__nav" id="menu" aria-label="Основная навигация">
+          <ul class="header__list">
+            <li><a class="header__link" href="./index.html">Главная</a></li>
+            <li><a class="header__link" href="./roles.html">Должности</a></li>
+            <li><a class="header__link header__link--active" href="./countries.html" aria-current="page">Страны</a></li>
+            <li><a class="header__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="header__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="header__link" href="./about.html">О данных</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__inner">
+          <div class="hero__body">
+            <h1>Где платят больше: 19 стран</h1>
+            <p class="hero__lead">Медиана в США втрое выше, чем в Испании, и в 4,7 раза выше, чем в Индии. Но за цифрой по США стоят 36 633 записи, а за цифрой по Италии только 24. Рейтинг показывает и то и другое.</p>
+            <p>Страна определяется по расположению компании. В 99,7 % записей она совпадает со страной, где живёт сотрудник. Зарплаты указаны в долларах США до вычета налогов, стоимость жизни не учтена.</p>
+          </div>
+          <figure class="hero__figure">
+            <img
+              src="./images/world-map-800.webp"
+              srcset="./images/world-map-480.webp 480w, ./images/world-map-800.webp 800w, ./images/world-map-1280.webp 1280w"
+              sizes="(min-width: 1280px) 460px, (min-width: 768px) 40vw, calc(100vw - 48px)"
+              width="800"
+              height="600"
+              alt="Карта мира: медиана от 100 тысяч долларов в США, Канаде, Австралии, Ирландии и Египте, в остальных странах рейтинга ниже"
+              fetchpriority="high"
+            >
+          </figure>
+        </div>
+      </section>
+      <div class="container">
+        <p class="status status--loading" id="status" role="status">Загружаем данные…</p>
+      </div>
+      <section class="section" aria-labelledby="rating-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="rating-title">Рейтинг стран</h2>
+          </div>
+          <fieldset class="switch">
+            <legend class="switch__legend">Показатель</legend>
+            <span>
+              <input class="switch__input" type="radio" id="metric-median" name="metric" value="median" checked>
+              <label class="switch__label" for="metric-median">Медиана</label>
+            </span>
+            <span>
+              <input class="switch__input" type="radio" id="metric-n" name="metric" value="n">
+              <label class="switch__label" for="metric-n">Число записей</label>
+            </span>
+          </fieldset>
+          <div class="chart-box">
+            <h3 class="chart-box__title">Страны по выбранному показателю</h3>
+            <div class="chart-box__canvas chart-box__canvas--tall">
+              <canvas id="rating-chart" role="img" aria-label="Рейтинг 19 стран, значения приведены в таблице под графиком"></canvas>
+            </div>
+            <p class="chart-box__caption" id="rating-caption"></p>
+            <details class="chart-box__table">
+              <summary class="chart-box__summary">Показать таблицей</summary>
+              <div id="rating-table"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="note-title">
+        <div class="container">
+          <aside class="note note--warning">
+            <h2 id="note-title">Осторожно: мало записей</h2>
+            <p>В рейтинг попали страны с числом записей от 20. Из 82 стран набора таких 19. У Египта, Польши, Аргентины и Италии записей меньше 30, поэтому их место в списке может измениться после нескольких новых анкет. Например, медиана Египта, 106 200 $, выше немецкой, но построена на 29 записях. Считать её уровнем зарплат в стране нельзя.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="compare-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="compare-title">Сравнить две страны</h2>
+            <p>В скобках указано число записей. Пунктирная вилка означает, что их меньше 30.</p>
+          </div>
+          <div class="compare">
+            <div class="compare__fields">
+              <div class="field">
+                <label class="field__label" for="country-a">Первая страна</label>
+                <select class="field__control" id="country-a"></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="country-b">Вторая страна</label>
+                <select class="field__control" id="country-b"></select>
+              </div>
+            </div>
+            <div class="compare__result" id="compare-result" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="conclusion-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="conclusion-title">Что показывает рейтинг</h2>
+            <p>Первые места занимают США (155 000 $), Канада (135 800 $) и Австралия (116 811 $). В Великобритании, третьей по числу записей, медиана вдвое ниже американской: 75 000 $. Внутри Европы разрыв тоже велик: 100 000 $ в Ирландии против 48 585 $ в Испании. Часть различий объясняется составом: в Испании 66,4 % записей относятся к старшим уровням, во Франции 37,8 %.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="cta">
+            <div class="cta__body">
+              <h2 id="cta-title">Зарплата зависит не только от страны</h2>
+              <p>Посмотрите, как на неё влияют год, удалённая работа и размер компании.</p>
+            </div>
+            <a class="button button--accent" href="./work-format.html">Открыть раздел</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <p class="footer__title">Источник данных</p>
+          <p>
+            Набор <a class="footer__link" href="https://www.kaggle.com/datasets/msjahid/global-ai-ml-and-data-science-salaries">Global AI, ML, and Data Science Salaries</a>
+            (Kaggle, автор msjahid), первоисточник ai-jobs.net. Условия использования: общественное достояние,
+            <a class="footer__link" href="https://creativecommons.org/publicdomain/zero/1.0/deed.ru">лицензия CC0</a>.
+          </p>
+        </div>
+        <div>
+          <p class="footer__title">Назначение</p>
+          <p>Сайт описывает зарплаты в сфере данных и ИИ за 2020–2024 годы. Он носит справочный характер и не даёт советов о выборе работы.</p>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <ul class="footer__list">
+            <li><a class="footer__link" href="./index.html">Главная</a></li>
+            <li><a class="footer__link" href="./roles.html">Должности</a></li>
+            <li><a class="footer__link" href="./countries.html">Страны</a></li>
+            <li><a class="footer__link" href="./work-format.html">Годы и формат</a></li>
+            <li><a class="footer__link" href="./estimator.html">Оценка вилки</a></li>
+            <li><a class="footer__link" href="./about.html">О данных</a></li>
+            <li><a class="footer__link" href="https://github.com/GGrinex/it-salary-analytics">Код на GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="modal-favorites" role="dialog" aria-modal="true" aria-labelledby="modal-favorites-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-favorites-title">Избранные должности</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <p id="favorites-message" role="status"></p>
+          <div id="favorites-content"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
