@@ -1,0 +1,14 @@
+/* Шрифты Google Fonts (лицензия OFL 1.1), сохранены в папке fonts. */
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("../fonts/montserrat.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Open Sans";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/open-sans.woff2") format("woff2");
+}
