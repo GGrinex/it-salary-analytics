@@ -150,6 +150,7 @@
 @import url("./blocks/data-table/elements/data-table__scroll.css");
 @import url("./blocks/data-table/elements/data-table__head.css");
 @import url("./blocks/data-table/elements/data-table__cell.css");
+@import url("./blocks/data-table/elements/data-table__sort.css");
 @import url("./blocks/data-table/modifiers/data-table__cell--number.css");
 
 /* compare */
