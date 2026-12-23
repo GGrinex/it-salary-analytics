@@ -44,7 +44,7 @@ HTML5, CSS3 (Grid, Flexbox, переменные), JavaScript (модули ES),
 blocks/      стили по Nested БЭМ: блок/elements, блок/modifiers
 css/         переменные, шрифты, базовые стили
 data/        четыре файла JSON, 143 КБ
-docs/        скриншоты
+docs/        скриншоты и макеты страниц
 fonts/       Montserrat и Open Sans в WOFF2
 images/      иллюстрации WebP шириной 480, 800 и 1280 px
 js/          общие модули, js/pages — сценарии страниц, js/vendor — Chart.js

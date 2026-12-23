@@ -1,7 +1,7 @@
 .switch__label {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: var(--touch);
   padding: 6px 14px;
   border-radius: 6px;
   font-weight: 600;
