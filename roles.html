@@ -70,6 +70,7 @@
             <h2 id="filters-title">Фильтры и сортировка</h2>
             <p>Фильтр меняет не только список, но и цифры в карточках: медиана и вилка пересчитываются для выбранного уровня опыта и размера компании. Если в таком срезе меньше 10 записей, карточка скрывается, а её отсутствие отмечается в строке под фильтрами.</p>
             <p><button class="button button--link" type="button" data-modal-open="modal-codes" aria-haspopup="dialog">Что означают уровни и размеры</button></p>
+            <p><button class="button button--secondary" type="button" data-modal-open="modal-compare" aria-haspopup="dialog">Сравнить две профессии</button></p>
           </div>
           <form class="filters" id="filters">
             <div class="field">
@@ -233,6 +234,27 @@
           <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
         </div>
         <div class="modal__content" id="role-modal-content"></div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="modal-compare" role="dialog" aria-modal="true" aria-labelledby="modal-compare-title">
+      <div class="modal__inner">
+        <div class="modal__head">
+          <h2 id="modal-compare-title">Сравнение двух профессий</h2>
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        </div>
+        <div class="modal__content">
+          <div class="compare__fields">
+            <div class="field">
+              <label class="field__label" for="role-a">Первая профессия</label>
+              <select class="field__control" id="role-a"></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="role-b">Вторая профессия</label>
+              <select class="field__control" id="role-b"></select>
+            </div>
+          </div>
+          <div class="compare__result" id="roles-compare-result" aria-live="polite"></div>
+        </div>
       </div>
     </dialog>
     <dialog class="modal" id="modal-favorites" role="dialog" aria-modal="true" aria-labelledby="modal-favorites-title">

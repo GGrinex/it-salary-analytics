@@ -15,7 +15,7 @@ renderWithStatus(["countries"], (countries) => {
       ? `Первое место: ${first.nameRu}, ${formatMoney(first.median)}. Последнее: ${last.nameRu}, ${formatMoney(last.median)}.`
       : `Первое место: ${first.nameRu}, ${formatRecords(first.n)}. Второе: ${second.nameRu}, ${formatRecords(second.n)}.`);
     fillTable("rating-table", "Рейтинг стран", ["Страна", "Медиана", "Q1–Q3", "Записей"],
-      sorted.map((item) => [`${item.nameRu} (${item.iso})`, formatMoney(item.median), formatRange(item), formatInteger(item.n)]));
+      sorted.map((item) => [`${item.nameRu} (${item.iso})`, formatMoney(item.median), formatRange(item), formatInteger(item.n)]), { sortable: true });
   }
 
   const selects = [document.getElementById("country-a"), document.getElementById("country-b")];

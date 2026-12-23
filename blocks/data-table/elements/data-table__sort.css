@@ -1,0 +1,25 @@
+.data-table__sort {
+  min-height: var(--touch);
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.data-table__sort::after {
+  content: " ↕";
+}
+
+[aria-sort="ascending"] > .data-table__sort::after {
+  content: " ↑";
+}
+
+[aria-sort="descending"] > .data-table__sort::after {
+  content: " ↓";
+}
+
+.data-table__sort:hover {
+  color: var(--color-primary);
+}

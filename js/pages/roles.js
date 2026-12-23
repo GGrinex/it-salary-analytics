@@ -1,4 +1,5 @@
 import { createRoleCard } from "../components.js";
+import { initRoleComparison } from "../compare-roles.js";
 import { showRoleDetails } from "../role-modal.js";
 import { el, formatInteger, isNumber, plural, renderWithStatus } from "../utils.js";
 
@@ -53,6 +54,7 @@ function writeState(state, page) {
 renderWithStatus(["roles"], (roles) => {
   const max = Math.max(...roles.map((role) => role.q3));
   let page = restoreState();
+  initRoleComparison(roles);
 
   function render() {
     const state = readState();

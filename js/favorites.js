@@ -100,6 +100,7 @@ async function renderModal() {
       "Сравнение избранных должностей",
       ["Должность", "Медиана", "Q1–Q3", "Записей", "Удалённо"],
       selected.map((role) => [role.title, formatMoney(role.median), formatRange(role), formatInteger(role.n), formatPercent(role.remoteShare)]),
+      { sortable: true },
     );
     const list = el("ul", { className: "list" }, selected.map((role) =>
       el("li", {}, [
