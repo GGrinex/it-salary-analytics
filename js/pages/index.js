@@ -8,7 +8,7 @@ renderWithStatus(["market", "roles"], (market, roles) => {
 
   setText("hero-median", formatMoney(total.median));
   setText("hero-caption",
-    `Медиана по набору за ${total.years.join("–")} годы. У старших специалистов она ${compareText(level("SE"), level("EN"), "у начинающих")}: ${formatMoney(level("SE"))} и ${formatMoney(level("EN"))}.`);
+    `Медиана по набору за ${total.years.join("–")} годы, средняя зарплата ${formatMoney(total.mean)}. У старших специалистов медиана ${compareText(level("SE"), level("EN"), "у начинающих")}: ${formatMoney(level("SE"))} и ${formatMoney(level("EN"))}.`);
   setText("kpi-records", formatInteger(total.n));
   setText("kpi-remote", formatPercent(total.remoteShare));
   setText("kpi-range", formatRange(total));
