@@ -86,6 +86,7 @@ python -m http.server 8000
 - набор данных: CC0 1.0;
 - шрифты Montserrat и Open Sans: SIL Open Font License 1.1, тексты лицензий в папке `fonts`;
 - Chart.js: MIT;
-- контуры стран на карте: Natural Earth, общественное достояние.
+- контуры стран на карте: Natural Earth, общественное достояние;
+- фотография рабочего места: rawpixel, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laptop_with_many_charts_on_screen_on_cluttered_desk.jpg), CC0 1.0.
 
 Источник каждого изображения указан в [images/README.md](images/README.md).

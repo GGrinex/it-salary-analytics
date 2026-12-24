@@ -11,5 +11,6 @@
 | `remote-by-year` | доля удалённой работы | собственная работа по `market.json` |
 | `sample-narrowing` | сужение выборки | собственная работа по `quartiles.json` |
 | `data-path` | этапы подготовки данных | собственная работа |
+| `workspace` | фотография рабочего места с ноутбуком | автор rawpixel, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laptop_with_many_charts_on_screen_on_cluttered_desk.jpg), CC0 1.0, кадр обрезан |
 
 Каждое изображение сохранено в WebP шириной 480, 800 и 1280 пикселей для атрибута `srcset`.
